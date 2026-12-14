@@ -1,179 +1,173 @@
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const root = document.documentElement;
-const header = document.querySelector(".site-header");
-const navToggle = document.querySelector(".nav-toggle");
+(() => {
+  const header = document.querySelector(".site-header");
+  const navToggle = document.querySelector(".nav-toggle");
 
-if (navToggle && header) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = header.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-}
+  // Mobile navigation toggle
+  if (navToggle && header) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = header.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-const navLinks = document.querySelectorAll(".site-nav a");
-const currentPath = window.location.pathname.split("/").pop() || "index.html";
-const hashLinks = Array.from(navLinks).filter((link) => {
-  const href = link.getAttribute("href") || "";
-  const [path, hash] = href.split("#");
-  return hash && (path === "" || path === "index.html");
-});
-
-navLinks.forEach((link) => {
-  const href = link.getAttribute("href") || "";
-  const [path, hash] = href.split("#");
-  const isIndexHash = Boolean(hash) && (path === "" || path === "index.html");
-  const isCurrent = (currentPath === "index.html" && isIndexHash) || (path !== "" && path === currentPath);
-
-  if (isCurrent) {
-    link.classList.add("is-active");
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && header.classList.contains("is-open")) {
+        header.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.focus();
+      }
+    });
   }
 
-  link.addEventListener("click", () => {
+  // Active navigation highlighting & homepage scroll-spy
+  const navLinks = Array.from(document.querySelectorAll(".site-nav a:not(.nav-cv)"));
+  const currentPath = window.location.pathname.split("/").pop() || "index.html";
+  const isHome = currentPath === "" || currentPath === "index.html";
+
+  const closeMenu = () => {
     if (header?.classList.contains("is-open")) {
       header.classList.remove("is-open");
       navToggle?.setAttribute("aria-expanded", "false");
     }
-  });
-});
-
-if (currentPath === "index.html" && hashLinks.length > 0 && "IntersectionObserver" in window) {
-  const sections = hashLinks
-    .map((link) => {
-      const id = (link.getAttribute("href") || "").slice(1);
-      const section = document.getElementById(id);
-      return section ? { link, section } : null;
-    })
-    .filter(Boolean);
-
-  if (sections.length > 0) {
-    const setActive = (id) => {
-      hashLinks.forEach((link) => {
-        const [, hash] = (link.getAttribute("href") || "").split("#");
-        link.classList.toggle("is-active", hash === id);
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActive(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-18% 0px -55% 0px",
-        threshold: [0.2, 0.4, 0.6],
-      }
-    );
-
-    sections.forEach(({ section }) => observer.observe(section));
-  }
-}
-
-const revealNodes = document.querySelectorAll("[data-reveal]");
-
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.16,
-      rootMargin: "0px 0px -8% 0px",
-    }
-  );
-
-  revealNodes.forEach((node) => revealObserver.observe(node));
-} else {
-  revealNodes.forEach((node) => node.classList.add("is-visible"));
-}
-
-document.querySelectorAll("[data-year]").forEach((node) => {
-  node.textContent = String(new Date().getFullYear());
-});
-
-document.querySelectorAll("[data-carousel-prev], [data-carousel-next]").forEach((button) => {
-  const id = button.getAttribute(button.hasAttribute("data-carousel-prev") ? "data-carousel-prev" : "data-carousel-next");
-  const track = id ? document.getElementById(id) : null;
-  if (!track) return;
-
-  button.addEventListener("click", () => {
-    const direction = button.hasAttribute("data-carousel-next") ? 1 : -1;
-    const amount = Math.min(track.clientWidth * 0.88, 420) * direction;
-    track.scrollBy({ left: amount, behavior: "smooth" });
-  });
-});
-
-const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
-const filterItems = Array.from(document.querySelectorAll("[data-filter-item]"));
-const filterStatus = document.querySelector("[data-filter-status]");
-
-if (filterButtons.length > 0 && filterItems.length > 0) {
-  const setFilter = (filter) => {
-    const label = filter === "all" ? "all publications" : `${filter.toUpperCase()} publications`;
-
-    filterButtons.forEach((button) => {
-      button.classList.toggle("is-selected", button.dataset.filter === filter);
-    });
-
-    let visibleCount = 0;
-
-    filterItems.forEach((item) => {
-      const tags = (item.dataset.tags || "").toLowerCase().split(/\s+/).filter(Boolean);
-      const isVisible = filter === "all" || tags.includes(filter);
-      item.hidden = !isVisible;
-      if (isVisible) {
-        visibleCount += 1;
-      }
-    });
-
-    if (filterStatus) {
-      filterStatus.textContent =
-        filter === "all"
-          ? `Showing all publications (${visibleCount}).`
-          : `Showing ${label} (${visibleCount}).`;
-    }
   };
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      setFilter(button.dataset.filter || "all");
-    });
+  navLinks.forEach((link) => {
+    link.addEventListener("click", closeMenu);
+    const href = link.getAttribute("href") || "";
+    const [path] = href.split("#");
+    if (!isHome && path === currentPath) {
+      link.classList.add("is-active");
+    }
   });
 
-  const initialFilter = filterButtons.find((button) => button.classList.contains("is-selected"))?.dataset.filter || "all";
-  setFilter(initialFilter);
-}
-
-if (!reducedMotion.matches) {
-  window.addEventListener(
-    "pointermove",
-    (event) => {
-      const x = (event.clientX / window.innerWidth) * 100;
-      const y = (event.clientY / window.innerHeight) * 100;
-      root.style.setProperty("--mx", `${x}%`);
-      root.style.setProperty("--my", `${y}%`);
-    },
-    { passive: true }
-  );
-
-  document.querySelectorAll(".interactive-panel, .holo-panel, .content-card").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const px = (event.clientX - rect.left) / rect.width;
-      const py = (event.clientY - rect.top) / rect.height;
-      const rx = (0.5 - py) * 4;
-      const ry = (px - 0.5) * 6;
-      card.style.transform = `translateY(-4px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  if (isHome) {
+    const hashLinks = navLinks.filter((link) => {
+      const [path, hash] = (link.getAttribute("href") || "").split("#");
+      return Boolean(hash) && (path === "" || path === "index.html");
     });
 
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "";
+    const sections = hashLinks
+      .map((link) => {
+        const [, hash] = (link.getAttribute("href") || "").split("#");
+        const section = hash ? document.getElementById(hash) : null;
+        return section ? { hash, section } : null;
+      })
+      .filter(Boolean);
+
+    if (sections.length > 0) {
+      const setActive = (activeHash) => {
+        hashLinks.forEach((link) => {
+          const [, hash] = (link.getAttribute("href") || "").split("#");
+          link.classList.toggle("is-active", hash === activeHash);
+        });
+      };
+
+      const updateScrollSpy = () => {
+        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
+        if (nearBottom) {
+          setActive(sections[sections.length - 1].hash);
+          return;
+        }
+        const offset = 140;
+        let current = sections[0].hash;
+        for (const { hash, section } of sections) {
+          if (section.getBoundingClientRect().top <= offset) {
+            current = hash;
+          }
+        }
+        setActive(current);
+      };
+
+      window.addEventListener("scroll", updateScrollSpy, { passive: true });
+      updateScrollSpy();
+    }
+  }
+
+  // Publications filter & search
+  const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
+  const filterItems = Array.from(document.querySelectorAll("[data-filter-item]"));
+  const filterStatus = document.querySelector("[data-filter-status]");
+  const searchInput = document.querySelector("[data-pub-search]");
+  const emptyState = document.querySelector("[data-empty-state]");
+
+  if (filterButtons.length > 0 && filterItems.length > 0) {
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    const updateList = () => {
+      let visibleCount = 0;
+      const query = searchQuery.trim().toLowerCase();
+
+      filterItems.forEach((item) => {
+        const tags = (item.dataset.tags || "").toLowerCase().split(/\s+/).filter(Boolean);
+        const matchesFilter = activeFilter === "all" || tags.includes(activeFilter);
+        const matchesQuery = !query || item.textContent.toLowerCase().includes(query);
+        const isVisible = matchesFilter && matchesQuery;
+        item.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      if (filterStatus) {
+        const activeBtn = filterButtons.find((btn) => btn.dataset.filter === activeFilter);
+        if (query) {
+          const scope = activeFilter === "all" ? "all publications" : `${activeBtn?.textContent || activeFilter} publications`;
+          filterStatus.textContent = `Showing ${visibleCount} result${visibleCount === 1 ? "" : "s"} in ${scope} matching “${searchQuery.trim()}”.`;
+        } else {
+          filterStatus.textContent =
+            activeFilter === "all"
+              ? `Showing all ${visibleCount} publications.`
+              : `Showing ${visibleCount} ${activeBtn?.textContent || activeFilter} publication${visibleCount === 1 ? "" : "s"}.`;
+        }
+      }
+    };
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter || "all";
+        filterButtons.forEach((btn) => {
+          const selected = btn.dataset.filter === activeFilter;
+          btn.classList.toggle("is-selected", selected);
+          btn.setAttribute("aria-pressed", String(selected));
+        });
+        updateList();
+      });
     });
+
+    searchInput?.addEventListener("input", (event) => {
+      searchQuery = event.target.value || "";
+      updateList();
+    });
+
+    updateList();
+  }
+
+  // Copy email button
+  const copyBtn = document.querySelector("[data-copy-email]");
+  if (copyBtn) {
+    const email = copyBtn.getAttribute("data-copy-email");
+    const label = copyBtn.querySelector("span") || copyBtn;
+    const originalText = label.textContent || "Copy";
+
+    copyBtn.addEventListener("click", async () => {
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        label.textContent = "Copied";
+        setTimeout(() => {
+          label.textContent = originalText;
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+
+  // Dynamic footer year
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll("[data-year]").forEach((node) => {
+    node.textContent = year;
   });
-}
+})();

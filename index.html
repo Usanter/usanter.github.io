@@ -3,237 +3,279 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Thomas Rolland | AI Research</title>
+    <title>Thomas Rolland, PhD — Applied Scientist II &amp; Speech AI Researcher</title>
     <meta
       name="description"
-      content="Thomas Rolland is an AI researcher focused on speech technologies, efficient adaptation, synthetic data generation, and robust multilingual evaluation."
+      content="Thomas Rolland is an Applied Scientist II at Amazon in Cambridge (UK) specializing in on-device TTS, parameter-efficient Transformers, post-training, and low-resource speech AI."
     />
-    <meta property="og:title" content="Thomas Rolland | AI Research" />
+    <meta property="og:title" content="Thomas Rolland, PhD — Speech AI &amp; Efficient ML" />
     <meta
       property="og:description"
-      content="Research in speech AI, robust ASR, synthetic data generation, and parameter-efficient adaptation."
+      content="Applied Scientist II at Amazon (Cambridge, UK). Research in on-device TTS, parameter-efficient Transformers, post-training, and low-resource speech processing."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://usanter.github.io/og-preview.svg" />
+    <meta property="og:url" content="https://usanter.github.io/" />
+    <meta property="og:image" content="https://usanter.github.io/assets/og-preview.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Thomas Rolland personal website preview" />
+    <meta property="og:image:alt" content="Thomas Rolland — Applied Scientist II and Speech AI Researcher" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Thomas Rolland | AI Research" />
+    <meta name="twitter:title" content="Thomas Rolland, PhD — Speech AI &amp; Efficient ML" />
     <meta
       name="twitter:description"
-      content="Research in speech AI, robust ASR, synthetic data generation, and parameter-efficient adaptation."
+      content="Applied Scientist II at Amazon (Cambridge, UK). On-device TTS, parameter-efficient Transformers, post-training, and low-resource speech AI."
     />
-    <meta name="twitter:image" content="https://usanter.github.io/og-preview.svg" />
+    <meta name="twitter:image" content="https://usanter.github.io/assets/og-preview.png" />
     <link rel="canonical" href="https://usanter.github.io/" />
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%%22 y=%2250%%22 font-size=%2280%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>{}</text></svg>"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23f8b195%22/><stop offset=%22100%25%22 stop-color=%22%23c5a3e1%22/></linearGradient></defs><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22url(%23g)%22/><text x=%2250%25%22 y=%2254%25%22 font-family=%22sans-serif%22 font-size=%2246%22 font-weight=%22800%22 fill=%22%2326293d%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>TR</text></svg>"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="orb orb-one" aria-hidden="true"></div>
-    <div class="orb orb-two" aria-hidden="true"></div>
-    <div class="orb orb-three" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="page-shell">
-      <header class="site-header">
-        <a class="brand" href="index.html">
-          <span class="brand-mark"><span>{}</span></span>
-          <span>Thomas Rolland</span>
-        </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Thomas Rolland</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
           Menu
         </button>
-        <nav class="site-nav" aria-label="Primary">
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
           <a href="index.html#overview">Home</a>
           <a href="index.html#research">Research</a>
           <a href="publications.html">Publications</a>
-          <a href="activities.html">Activities</a>
-          <a href="teaching.html">Teaching</a>
+          <a href="index.html#experience">Background</a>
+          <a href="activities.html">Community</a>
           <a href="index.html#contact">Contact</a>
+          <a class="nav-cv" href="CV_Thomas_Rolland.pdf" target="_blank" rel="noopener">CV ↗</a>
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <main class="editorial-flow">
-        <section class="hero-stage" id="overview">
-          <div class="hero-copy" data-reveal="delay-1">
-            <div class="ascii-line shimmer">:: DR THOMAS ROLLAND ::</div>
-            <h1 class="kinetic-headline">
-              <span class="headline-line">Bridging</span>
-              <span class="headline-line"><span class="holo-text">human and machine intelligence</span></span>
-              <span class="headline-line">through robust speech AI.</span>
+    <div class="page-shell">
+      <main id="main">
+        <!-- Hero -->
+        <section class="hero" id="overview">
+          <div>
+            <p class="hero-role">Applied Scientist II · Amazon · Cambridge, UK</p>
+            <h1>
+              Speech processing, <em>on-device</em> efficiency &amp; low-resource ML.
             </h1>
-            <p class="lead">
-              I am a Postdoctoral Researcher at INESC-ID in Lisbon building speech systems that remain useful when data
-              is scarce, noisy, domain-shifted, or unevenly distributed. 
-              
-              My research focuses on advancing speech technology
-               through the design of parameter-efficient architectures, large-scale synthetic data augmentation, and 
-               post-training strategies aimed at improving robustness, adaptability, and fairness across diverse languages, 
-               speakers, and domains.
+            <p class="hero-bio">
+              I am an Applied Scientist II at <strong>Amazon</strong> building optimized on-device Text-to-Speech
+              and GenAI models. Previously a Postdoctoral Researcher at INESC-ID (Lisbon) with a PhD in Computer
+              Science (Highest Honours), I focus on parameter-efficient Transformers, post-training, and
+              privacy-preserving speech AI—and chair the ISCA SIG-CHILD community.
             </p>
-            <div class="cta-row">
-              <a class="button" href="/Industry_CV.pdf" target="_blank" rel="noopener">
+            <div class="hero-links">
+              <a class="primary-link" href="CV_Thomas_Rolland.pdf" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.56a1.5 1.5 0 0 0-.44-1.06l-3-3A1.5 1.5 0 0 0 14 4.06H7Zm7 .75 2.75 2.75H14V4.25ZM8.25 11h7.5v1.5h-7.5V11Zm0 3.25h7.5v1.5h-7.5v-1.5Zm0-6.5h3.5v1.5h-3.5v-1.5Z"/></svg>
-                <span>Open CV</span>
+                <span>Curriculum Vitae</span>
               </a>
-              <a class="ghost-button" href="https://scholar.google.com/citations?user=-TeQwvAAAAAJ&hl=en" target="_blank" rel="noopener">
+              <a href="https://scholar.google.com/citations?user=-TeQwvAAAAAJ&hl=en" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-6.98 8.18V15c0 2.76 3.13 5 6.98 5s6.98-2.24 6.98-5v-3.82L12 15l-6.98-3.82Z"/></svg>
                 <span>Google Scholar</span>
               </a>
-              <a class="ghost-button" href="https://www.linkedin.com/in/usanter/" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A2 2 0 1 0 5.3 7a2 2 0 0 0-.05-4ZM20.44 12.56c0-3.3-1.76-4.84-4.1-4.84-1.89 0-2.73 1.04-3.2 1.77V8.5H9.75c.05.66 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.68.13-.92.27-.67.88-1.37 1.91-1.37 1.34 0 1.88 1.03 1.88 2.54V20h3.38v-7.44Z"/></svg>
-                <span>LinkedIn</span>
-              </a>
-              <a class="ghost-button" href="mailto:trolland@protonmail.ch">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.75A1.75 1.75 0 0 1 4.75 5h14.5A1.75 1.75 0 0 1 21 6.75v10.5A1.75 1.75 0 0 1 19.25 19H4.75A1.75 1.75 0 0 1 3 17.25V6.75Zm1.9-.25L12 11.48l7.1-4.98H4.9Zm14.6 11V8.2l-6.93 4.87a1 1 0 0 1-1.14 0L4.5 8.2v9.3c0 .28.22.5.5.5h14c.28 0 .5-.22.5-.5Z"/></svg>
-                <span>Email</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-visual" data-reveal="delay-2">
-            <div class="portrait-frame">
-              <img
-                class="portrait"
-                src="c92635ad-72ed-4561-97eb-76bd6b922681.jpg"
-                alt="Portrait of Thomas Rolland"
-              />
-            </div>
-            <div class="signal-strip">
-              <div class="signal-unit">
-                <span class="signal-key">Affiliation</span>
-                <strong>INESC-ID, Lisbon</strong>
-              </div>
-              <div class="signal-unit">
-                <span class="signal-key">Focus</span>
-                <strong>ASR, TTS, Efficient ML, SpeechLMs, PEFT </strong>
-              </div>
-              <div class="signal-unit">
-                <span class="signal-key">Current lens</span>
-                <strong>Efficient ML, Children's speech and Post-Training</strong>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="agenda-section" id="research">
-          <div class="section-intro" data-reveal="delay-1">
-            <div class="ascii-line">> RESEARCH_AGENDA</div>
-            <h2>Research that stays useful when the data gets messy.</h2>
-          </div>
-          <div class="overview-ribbon" data-reveal="delay-2">
-            <p>
-              I focus on the parts of speech AI that are easiest to ignore and hardest to fake: data scarcity, domain
-              mismatch, evaluation quality, and adaptation cost. 
-            </p>
-            <p>
-              Across children's speech, low-resource ASR, Post-training, and synthetic data, the through-line is the
-              same: make systems more robust, more comparable, and more deployable in real research and product contexts.
-            </p>
-          </div>
-          <div class="carousel-shell" data-reveal="delay-3">
-            <div class="carousel-head">
-              <div class="ascii-line">> TRACKS_03</div>
-            </div>
-            <div class="carousel-track agenda-carousel" id="research-tracks" data-carousel-track>
-              <article class="carousel-card interactive-panel">
-                <span class="pill">01 / ASR</span>
-                <h3>Children and Low-Resource ASR</h3>
-                <p>Improving recognition where data quality and language coverage are limited and high speaker diversity is present.</p>
-              </article>
-              <article class="carousel-card interactive-panel">
-                <span class="pill">02 / Model Efficiency </span>
-                <h3>Parameter-Efficient Learning</h3>
-                <p>Knowledge distillation, Quantization, Shared-weights to adapt models with lower compute power.</p>
-              </article>
-              <article class="carousel-card interactive-panel">
-                <span class="pill">03 / Post-Training</span>
-                <h3>Synthetic Data generation for SFT</h3>
-                <p>Generation and benchmarking work that makes synthetic speech post-training trustable, and deployable.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="work-stage" id="work">
-          <div class="section-intro" data-reveal="delay-1">
-            <div class="ascii-line">> EXPLORE_PATHWAYS</div>
-            <h2>The homepage stays selective. The detailed record lives on dedicated pages.</h2>
-          </div>
-          <div class="pathways-grid" data-reveal="delay-2">
-            <a class="pathway-card" href="publications.html">
-              <span class="ascii-line">[ PUB ]</span>
-              <strong>Publications</strong>
-              <span>Full paper list with topic filters and direct links to papers.</span>
-            </a>
-            <a class="pathway-card" href="activities.html">
-              <span class="ascii-line">[ ACT ]</span>
-              <strong>Activities</strong>
-              <span>Panels, workshops, roles, and community services.</span>
-            </a>
-            <a class="pathway-card" href="teaching.html">
-              <span class="ascii-line">[ TEA ]</span>
-              <strong>Teaching</strong>
-              <span>Courses, student supervision, and mentoring work.</span>
-            </a>
-            <a class="pathway-card" href="https://github.com/Usanter" target="_blank" rel="noopener">
-              <span class="ascii-line">[ COD ]</span>
-              <strong>GitHub</strong>
-              <span>Code and public technical work related to research.</span>
-            </a>
-          </div>
-        </section>
-
-        <section class="contact-stage" id="contact">
-          <div class="section-intro" data-reveal="delay-1">
-            <div class="ascii-line">> CONTACT_NODE</div>
-            <h2>Open for research collaboration, invited talks, and applied speech AI work.</h2>
-          </div>
-          <div class="contact-minimal panel" data-reveal="delay-1">
-            <p class="contact-kicker">The fastest way to reach me is by email.</p>
-            <a class="contact-email" href="mailto:trolland@protonmail.ch">trolland@protonmail.ch</a>
-            <div class="contact-meta">
-              <span>Speech AI</span>
-              <span>Model Efficiency </span>
-              <span>ASR/TTS/SpeechLM</span>
-            </div>
-            <div class="contact-links">
-              <a href="mailto:trolland@protonmail.ch" aria-label="Email">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.75A1.75 1.75 0 0 1 4.75 5h14.5A1.75 1.75 0 0 1 21 6.75v10.5A1.75 1.75 0 0 1 19.25 19H4.75A1.75 1.75 0 0 1 3 17.25V6.75Zm1.9-.25L12 11.48l7.1-4.98H4.9Zm14.6 11V8.2l-6.93 4.87a1 1 0 0 1-1.14 0L4.5 8.2v9.3c0 .28.22.5.5.5h14c.28 0 .5-.22.5-.5Z"/></svg>
-                <span>Email</span>
-              </a>
-              <a href="https://scholar.google.com/citations?user=-TeQwvAAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-6.98 8.18V15c0 2.76 3.13 5 6.98 5s6.98-2.24 6.98-5v-3.82L12 15l-6.98-3.82Z"/></svg>
-                <span>Scholar</span>
-              </a>
-              <a href="https://github.com/Usanter" target="_blank" rel="noopener" aria-label="GitHub">
+              <a href="https://github.com/Usanter" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.17c-3.34.73-4.04-1.41-4.04-1.41-.54-1.36-1.33-1.72-1.33-1.72-1.09-.73.08-.72.08-.72 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.31-5.48-1.33-5.48-5.93 0-1.31.47-2.39 1.24-3.23-.12-.31-.54-1.57.12-3.27 0 0 1.01-.32 3.3 1.23a11.45 11.45 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.7.24 2.96.12 3.27.77.84 1.24 1.92 1.24 3.23 0 4.61-2.81 5.61-5.49 5.92.43.38.82 1.11.82 2.25v3.33c0 .32.21.69.83.58A12 12 0 0 0 12 .5Z"/></svg>
                 <span>GitHub</span>
               </a>
-              <a href="https://www.linkedin.com/in/usanter/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/usanter/" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A2 2 0 1 0 5.3 7a2 2 0 0 0-.05-4ZM20.44 12.56c0-3.3-1.76-4.84-4.1-4.84-1.89 0-2.73 1.04-3.2 1.77V8.5H9.75c.05.66 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.68.13-.92.27-.67.88-1.37 1.91-1.37 1.34 0 1.88 1.03 1.88 2.54V20h3.38v-7.44Z"/></svg>
                 <span>LinkedIn</span>
               </a>
-              <a href="https://x.com/Usanter_Thomas" target="_blank" rel="noopener" aria-label="X">
+              <a href="mailto:trolland@protonmail.ch">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.75A1.75 1.75 0 0 1 4.75 5h14.5A1.75 1.75 0 0 1 21 6.75v10.5A1.75 1.75 0 0 1 19.25 19H4.75A1.75 1.75 0 0 1 3 17.25V6.75Zm1.9-.25L12 11.48l7.1-4.98H4.9Zm14.6 11V8.2l-6.93 4.87a1 1 0 0 1-1.14 0L4.5 8.2v9.3c0 .28.22.5.5.5h14c.28 0 .5-.22.5-.5Z"/></svg>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="portrait-col">
+            <img
+              class="portrait"
+              src="assets/portrait.jpg"
+              alt="Portrait of Thomas Rolland"
+              width="236"
+              height="277"
+              fetchpriority="high"
+            />
+            <div class="portrait-tags" aria-label="Core speech AI areas">
+              <span class="portrait-tag">TTS</span>
+              <span class="portrait-tag">ASR</span>
+              <span class="portrait-tag">SpeechLM</span>
+              <span class="portrait-tag">On-Device</span>
+            </div>
+          </figure>
+        </section>
+
+        <!-- Research Focus -->
+        <section class="ed-section" id="research">
+          <div class="ed-rail">
+            <h2>Research</h2>
+            <p>Speech models built for real-world compute, data, and privacy constraints.</p>
+          </div>
+          <div class="research-list">
+            <article class="research-item">
+              <h3>On-Device TTS &amp; Parameter-Efficient Transformers</h3>
+              <p>Shared-weight architectures, adapters, and compression that shrink speech models by up to 70% for resource-constrained hardware.</p>
+            </article>
+            <article class="research-item">
+              <h3>Children's, Low-Resource &amp; Pathological Speech</h3>
+              <p>Robust ASR, voice privacy, and multimodal pathology detection under high speaker variability and scarce labeled data.</p>
+            </article>
+            <article class="research-item">
+              <h3>Post-Training &amp; Synthetic Data Pipelines</h3>
+              <p>Large-scale synthetic TTS augmentation (1,000+ hours), preference optimization (DPO, GRPO, PPO), and model merging.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Selected Publications -->
+        <section class="ed-section" id="selected-publications">
+          <div class="ed-rail">
+            <h2>Selected Papers</h2>
+            <p>Recent Q1 highlights.</p>
+            <a class="rail-link" href="publications.html">All 18 publications →</a>
+          </div>
+          <div class="pub-list">
+            <article class="pub-item">
+              <div class="pub-venue">
+                <strong>Interspeech</strong><br />2025
+              </div>
+              <div class="pub-body">
+                <h3>Exploring Shared-Weight Mechanisms in Transformer and Conformer Architectures for Automatic Speech Recognition</h3>
+                <p class="pub-authors"><strong>Thomas Rolland</strong>, Alberto Abad</p>
+              </div>
+              <a class="pub-link" href="https://www.isca-archive.org/interspeech_2025/rolland25_interspeech.pdf" target="_blank" rel="noopener">PDF ↗</a>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-venue">
+                <strong>Interspeech</strong><br />2025
+              </div>
+              <div class="pub-body">
+                <h3>Children's Voice Privacy: First Steps And Emerging Challenges</h3>
+                <p class="pub-authors"><strong>Thomas Rolland</strong> et al.</p>
+              </div>
+              <a class="pub-link" href="https://arxiv.org/pdf/2506.00100" target="_blank" rel="noopener">PDF ↗</a>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-venue">
+                <strong>Interspeech</strong><br />2024
+              </div>
+              <div class="pub-body">
+                <h3>Shared-Adapters: A Novel Transformer-Based Parameter Efficient Transfer Learning Approach for Children's Automatic Speech Recognition</h3>
+                <p class="pub-authors"><strong>Thomas Rolland</strong>, Alberto Abad</p>
+              </div>
+              <a class="pub-link" href="https://scholar.google.com/scholar?q=Shared-Adapters+A+novel+Transformer-based+parameter+efficient+transfer+learning+approach+Rolland" target="_blank" rel="noopener">Scholar ↗</a>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-venue">
+                <strong>ICASSP</strong><br />2024
+              </div>
+              <div class="pub-body">
+                <h3>Improved Children's Automatic Speech Recognition Combining Adapters and Synthetic Data Augmentation</h3>
+                <p class="pub-authors"><strong>Thomas Rolland</strong>, Alberto Abad</p>
+              </div>
+              <a class="pub-link" href="https://ieeexplore.ieee.org/document/10447389" target="_blank" rel="noopener">IEEE ↗</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Background (Experience & Education) -->
+        <section class="ed-section" id="experience">
+          <div class="ed-rail">
+            <h2>Background</h2>
+            <p>Selected roles &amp; degrees.</p>
+            <a class="rail-link" href="CV_Thomas_Rolland.pdf" target="_blank" rel="noopener">Full CV (PDF) ↗</a>
+          </div>
+          <div class="cv-list">
+            <div class="cv-row">
+              <div class="cv-date">Aug 2026 – Present</div>
+              <div class="cv-body">
+                <h3>Applied Scientist II</h3>
+                <div class="cv-org">Amazon · Cambridge, UK</div>
+                <p>On-device Text-to-Speech, GenAI, speech model compression, and deployment on resource-constrained devices.</p>
+              </div>
+            </div>
+            <div class="cv-row">
+              <div class="cv-date">Jun 2024 – Aug 2026</div>
+              <div class="cv-body">
+                <h3>Postdoctoral Researcher</h3>
+                <div class="cv-org">INESC-ID · Lisbon, Portugal</div>
+                <p>Parameter-efficient Transformers (70% fewer parameters), 1,000+ hr synthetic TTS pipelines, and multimodal pathology detection.</p>
+              </div>
+            </div>
+            <div class="cv-row">
+              <div class="cv-date">2018 – 2024</div>
+              <div class="cv-body">
+                <h3>PhD in Computer Science</h3>
+                <div class="cv-org">INESC-ID &amp; Instituto Superior Técnico, Lisbon · Highest Honours</div>
+              </div>
+            </div>
+            <div class="cv-row">
+              <div class="cv-date">2016 – 2018</div>
+              <div class="cv-body">
+                <h3>MSc in AI &amp; Signal Processing</h3>
+                <div class="cv-org">Université Toulouse III · Ranked 1st in Class</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="ed-section" id="contact">
+          <div class="ed-rail">
+            <h2>Contact</h2>
+            <p>Research discussions, invited talks, and community initiatives.</p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-email-row">
+              <a class="contact-email" href="mailto:trolland@protonmail.ch">trolland@protonmail.ch</a>
+              <button class="copy-btn" type="button" data-copy-email="trolland@protonmail.ch">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h9a2 2 0 0 1 2 2v11h-2V5H9V3ZM6 7h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v10h9V9H6Z"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <div class="hero-links">
+              <a href="mailto:trolland@protonmail.ch">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.75A1.75 1.75 0 0 1 4.75 5h14.5A1.75 1.75 0 0 1 21 6.75v10.5A1.75 1.75 0 0 1 19.25 19H4.75A1.75 1.75 0 0 1 3 17.25V6.75Zm1.9-.25L12 11.48l7.1-4.98H4.9Zm14.6 11V8.2l-6.93 4.87a1 1 0 0 1-1.14 0L4.5 8.2v9.3c0 .28.22.5.5.5h14c.28 0 .5-.22.5-.5Z"/></svg>
+                <span>Email</span>
+              </a>
+              <a href="https://scholar.google.com/citations?user=-TeQwvAAAAAJ&hl=en" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-6.98 8.18V15c0 2.76 3.13 5 6.98 5s6.98-2.24 6.98-5v-3.82L12 15l-6.98-3.82Z"/></svg>
+                <span>Google Scholar</span>
+              </a>
+              <a href="https://github.com/Usanter" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.17c-3.34.73-4.04-1.41-4.04-1.41-.54-1.36-1.33-1.72-1.33-1.72-1.09-.73.08-.72.08-.72 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.31-5.48-1.33-5.48-5.93 0-1.31.47-2.39 1.24-3.23-.12-.31-.54-1.57.12-3.27 0 0 1.01-.32 3.3 1.23a11.45 11.45 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.7.24 2.96.12 3.27.77.84 1.24 1.92 1.24 3.23 0 4.61-2.81 5.61-5.49 5.92.43.38.82 1.11.82 2.25v3.33c0 .32.21.69.83.58A12 12 0 0 0 12 .5Z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/usanter/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A2 2 0 1 0 5.3 7a2 2 0 0 0-.05-4ZM20.44 12.56c0-3.3-1.76-4.84-4.1-4.84-1.89 0-2.73 1.04-3.2 1.77V8.5H9.75c.05.66 0 11.5 0 11.5h3.39v-6.42c0-.34.02-.68.13-.92.27-.67.88-1.37 1.91-1.37 1.34 0 1.88 1.03 1.88 2.54V20h3.38v-7.44Z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://x.com/Usanter_Thomas" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.26l-4.9-7.42L5.55 22H2.44l7.24-8.28L1.8 2h6.42l4.43 6.76L18.9 2Zm-1.1 18h1.72L7.3 3.9H5.45L17.8 20Z"/></svg>
                 <span>X</span>
               </a>
-              <a href="https://bsky.app/profile/usanter.bsky.social" target="_blank" rel="noopener" aria-label="Bluesky">
+              <a href="https://bsky.app/profile/usanter.bsky.social" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.33c1.57-2.24 4.9-5.5 6.96-6.95 1.48-1.04 3.87-1.84 3.87.9 0 .55-.31 4.64-.49 5.3-.6 2.28-2.77 2.86-4.7 2.53 3.37.57 4.23 2.45 2.38 4.33-3.52 3.57-5.06-.9-5.46-2.05-.07-.22-.11-.33-.16-.33s-.09.11-.16.33c-.4 1.15-1.94 5.62-5.46 2.05-1.85-1.88-.99-3.76 2.38-4.33-1.93.33-4.1-.25-4.7-2.53-.18-.66-.49-4.75-.49-5.3 0-2.74 2.39-1.94 3.87-.9 2.06 1.45 5.39 4.71 6.96 6.95Z"/></svg>
                 <span>Bluesky</span>
               </a>
-              <a href="/Industry_CV.pdf" target="_blank" rel="noopener" aria-label="CV">
+              <a href="CV_Thomas_Rolland.pdf" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.56a1.5 1.5 0 0 0-.44-1.06l-3-3A1.5 1.5 0 0 0 14 4.06H7Zm7 .75 2.75 2.75H14V4.25ZM8.25 11h7.5v1.5h-7.5V11Zm0 3.25h7.5v1.5h-7.5v-1.5Zm0-6.5h3.5v1.5h-3.5v-1.5Z"/></svg>
-                <span>CV</span>
+                <span>CV (PDF)</span>
               </a>
             </div>
           </div>
@@ -241,10 +283,15 @@
       </main>
 
       <footer class="footer">
-        <small>© <span data-year></span> Thomas Rolland.</small>
+        <small>© <span data-year></span> Thomas Rolland</small>
+        <div class="footer-links">
+          <a href="publications.html">Publications</a>
+          <a href="activities.html">Community &amp; Teaching</a>
+          <a href="CV_Thomas_Rolland.pdf" target="_blank" rel="noopener">CV</a>
+        </div>
       </footer>
     </div>
 
-    <script src="main.js"></script>
+    <script src="main.js" defer></script>
   </body>
 </html>
